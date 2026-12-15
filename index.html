@@ -31,6 +31,10 @@
       font-weight: bold;
       font-size: 18px;
       letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand-badge {
@@ -40,6 +44,36 @@
       border-radius: 4px;
       font-size: 14px;
       letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .bnp-logo-svg {
+      width: 22px;
+      height: 16px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .account-bank-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bnp-inline-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #eef7f3;
+      border: 1px solid #b7dfd0;
+      padding: 4px 9px;
+      border-radius: 5px;
+      color: #006847;
+      font-weight: bold;
+      font-size: 13px;
     }
 
     .nav-menu {
@@ -219,18 +253,11 @@
       margin: 14px 0;
     }
 
-    .solde-millions {
-      margin-top: 6px;
-      font-size: 15px;
-      font-weight: bold;
-      color: #065f46;
-    }
-
     .solde-montant {
       font-size: 28px;
       font-weight: bold;
       color: #006847;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .frais-deblocage {
@@ -286,6 +313,67 @@
       background-color: #004f36;
     }
 
+    .virtual-card {
+      max-width: 400px;
+      margin: 18px 0;
+      padding: 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #006847 0%, #00422d 65%, #0c2c21 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(0, 66, 45, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 215px;
+    }
+
+    .vcard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .vcard-chip {
+      width: 42px;
+      height: 30px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f3d27a 0%, #c89d3c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      margin-top: 14px;
+    }
+
+    .vcard-number {
+      margin: 16px 0 14px 0;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      word-spacing: 4px;
+    }
+
+    .vcard-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .vcard-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+
+    .vcard-val {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
     .section-view {
       display: none;
     }
@@ -327,7 +415,16 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">ESPACE CLIENT <span class="brand-badge">BNP PARIBAS</span></div>
+    <div class="brand">
+      <span>ESPACE CLIENT</span>
+      <span class="brand-badge">
+        <svg class="bnp-logo-svg" viewBox="0 0 36 24" aria-hidden="true">
+          <path d="M2 4h11l-4 7h11l-9 9H3l4-7H2V4z" fill="#00915a"/>
+          <path d="M22 4h12l-5 8 5 8H22l5-8-5-8z" fill="#006847"/>
+        </svg>
+        <span>BNP PARIBAS</span>
+      </span>
+    </div>
     <nav class="nav-menu" id="main-nav" aria-label="Menu principal">
       <button type="button" class="nav-btn active" data-view="view-solde" onclick="ouvrirVue('view-solde', this)">Solde</button>
       <button type="button" class="nav-btn" data-view="view-rib" onclick="ouvrirVue('view-rib', this)">RIB</button>
@@ -384,7 +481,17 @@
   <main id="account-screen" class="container">
     <div class="card">
       <div class="account-header-bar">
-        <strong>Banque : BNP Paribas — Titulaire : Lady White</strong>
+        <div class="account-bank-line">
+          <strong>Banque :</strong>
+          <span class="bnp-inline-logo">
+            <svg class="bnp-logo-svg" viewBox="0 0 36 24" aria-hidden="true">
+              <path d="M2 4h11l-4 7h11l-9 9H3l4-7H2V4z" fill="#00915a"/>
+              <path d="M22 4h12l-5 8 5 8H22l5-8-5-8z" fill="#006847"/>
+            </svg>
+            <span>BNP Paribas</span>
+          </span>
+          <strong>— Titulaire : Lady White</strong>
+        </div>
         <span class="datetime-badge" id="date-heure-compte">Chargement de la date et l'heure...</span>
       </div>
       <p class="info-line"><strong>Numéro client :</strong> <span id="client-display">756856653</span></p>
@@ -394,7 +501,6 @@
       <h1>Solde du compte</h1>
       <div class="solde-box">
         <div>Solde disponible</div>
-        <div class="solde-millions" id="solde-millions">1,57 million €</div>
         <div class="solde-montant" id="solde-montant">1.567.872 €</div>
         <div class="frais-deblocage">frais de déblocage du compte : <span class="clignote-rouge">30.000 euros</span></div>
         <div class="titulaire-sous-solde">Titulaire : Lady White</div>
@@ -411,7 +517,16 @@
     <div id="view-rib" class="section-view card">
       <h1>Relevé d'Identité Bancaire (RIB)</h1>
       <p class="info-line"><strong>Titulaire :</strong> Lady White</p>
-      <p class="info-line"><strong>Banque :</strong> BNP Paribas</p>
+      <p class="info-line account-bank-line">
+        <strong>Banque :</strong>
+        <span class="bnp-inline-logo">
+          <svg class="bnp-logo-svg" viewBox="0 0 36 24" aria-hidden="true">
+            <path d="M2 4h11l-4 7h11l-9 9H3l4-7H2V4z" fill="#00915a"/>
+            <path d="M22 4h12l-5 8 5 8H22l5-8-5-8z" fill="#006847"/>
+          </svg>
+          <span>BNP Paribas</span>
+        </span>
+      </p>
       <p class="info-line"><strong>Pays du compte :</strong> France</p>
       <p class="info-line"><strong>IBAN :</strong> FR76 3000 4008 9000 0123 4567 889</p>
       <p class="info-line"><strong>BIC / SWIFT :</strong> BNPAFRPP</p>
@@ -419,9 +534,33 @@
 
     <div id="view-cartes" class="section-view card">
       <h1>Mes Cartes bancaires</h1>
-      <p class="info-line"><strong>Titulaire :</strong> Lady White</p>
-      <p class="info-line"><strong>Carte Visa Premier :</strong> •••• •••• •••• 7391 — Active</p>
+
+      <div class="virtual-card" aria-label="Carte virtuelle">
+        <div class="vcard-top">
+          <span>CARTE VIRTUELLE</span>
+          <span>VISA INFINITE</span>
+        </div>
+        <div class="vcard-chip"></div>
+        <div class="vcard-number">4970 •••• •••• 8429</div>
+        <div class="vcard-bottom">
+          <div>
+            <div class="vcard-label">Titulaire</div>
+            <div class="vcard-val">LADY WHITE</div>
+          </div>
+          <div>
+            <div class="vcard-label">Expire fin</div>
+            <div class="vcard-val">09/28</div>
+          </div>
+          <div>
+            <div class="vcard-label">CVV</div>
+            <div class="vcard-val">742</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="info-line"><strong>Statut de la carte virtuelle :</strong> Active (paiements en ligne et France/EUR)</p>
       <p class="info-line"><strong>Plafond mensuel :</strong> 25.000 €</p>
+      <p class="info-line"><strong>Devise :</strong> EUR (€) — France</p>
     </div>
 
     <div id="view-historique" class="section-view card">
@@ -464,17 +603,8 @@
       return arrondi.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €";
     }
 
-    function formaterMillionsEuros(montant) {
-      var millions = (montant / 1000000).toFixed(2).replace(".", ",");
-      return millions + " million" + (Math.abs(montant) >= 2000000 ? "s" : "") + " €";
-    }
-
     function mettreAJourAffichageSolde() {
-      var elMillions = document.getElementById("solde-millions");
       var elMontant = document.getElementById("solde-montant");
-      if (elMillions) {
-        elMillions.textContent = formaterMillionsEuros(soldeCourant);
-      }
       if (elMontant) {
         elMontant.textContent = formaterEuros(soldeCourant);
       }
