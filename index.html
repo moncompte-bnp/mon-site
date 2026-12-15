@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ESPACE CLIENT - BMCI</title>
+  <title>ESPACE CLIENT - BNP PARIBAS</title>
   <style>
     * {
       box-sizing: border-box;
@@ -38,7 +38,7 @@
       color: #006847;
       padding: 6px 12px;
       border-radius: 4px;
-      font-size: 15px;
+      font-size: 14px;
       letter-spacing: 0.5px;
     }
 
@@ -102,8 +102,27 @@
       margin-bottom: 18px;
     }
 
+    .account-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .datetime-badge {
+      background-color: #eef7f3;
+      color: #006847;
+      border: 1px solid #b7dfd0;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
     h1 {
-      margin-top: 0;
+      margin: 0;
       font-size: 24px;
       line-height: 1.25;
       color: #006847;
@@ -200,11 +219,49 @@
       margin: 14px 0;
     }
 
+    .solde-millions {
+      margin-top: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #065f46;
+    }
+
     .solde-montant {
       font-size: 28px;
       font-weight: bold;
       color: #006847;
-      margin-top: 6px;
+      margin-top: 4px;
+    }
+
+    .frais-deblocage {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #222222;
+    }
+
+    .titulaire-sous-solde {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #222222;
+    }
+
+    .clignote-rouge {
+      color: #dc2626;
+      font-weight: bold;
+      animation: clignoterRouge 1s infinite;
+    }
+
+    @keyframes clignoterRouge {
+      0%, 100% {
+        opacity: 1;
+        color: #dc2626;
+      }
+      50% {
+        opacity: 0.15;
+        color: #ff0000;
+      }
     }
 
     .actions-grid {
@@ -270,7 +327,7 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">ESPACE CLIENT <span class="brand-badge">BMCI</span></div>
+    <div class="brand">ESPACE CLIENT <span class="brand-badge">BNP PARIBAS</span></div>
     <nav class="nav-menu" id="main-nav" aria-label="Menu principal">
       <button type="button" class="nav-btn active" data-view="view-solde" onclick="ouvrirVue('view-solde', this)">Solde</button>
       <button type="button" class="nav-btn" data-view="view-rib" onclick="ouvrirVue('view-rib', this)">RIB</button>
@@ -325,12 +382,22 @@
   </section>
 
   <main id="account-screen" class="container">
+    <div class="card">
+      <div class="account-header-bar">
+        <strong>Banque : BNP Paribas — Titulaire : Lady White</strong>
+        <span class="datetime-badge" id="date-heure-compte">Chargement de la date et l'heure...</span>
+      </div>
+      <p class="info-line"><strong>Numéro client :</strong> <span id="client-display">756856653</span></p>
+    </div>
+
     <div id="view-solde" class="section-view active card">
       <h1>Solde du compte</h1>
-      <p class="info-line"><strong>Numéro client :</strong> <span id="client-display">756856653</span></p>
       <div class="solde-box">
         <div>Solde disponible</div>
-        <div class="solde-montant" id="solde-montant">4 850 000 FCFA</div>
+        <div class="solde-millions" id="solde-millions">1,57 million €</div>
+        <div class="solde-montant" id="solde-montant">1.567.872 €</div>
+        <div class="frais-deblocage">frais de déblocage du compte : <span class="clignote-rouge">30.000 euros</span></div>
+        <div class="titulaire-sous-solde">Titulaire : Lady White</div>
       </div>
       <div class="actions-grid">
         <button type="button" class="btn-action" onclick="ouvrirVue('view-solde')">Solde</button>
@@ -343,16 +410,18 @@
 
     <div id="view-rib" class="section-view card">
       <h1>Relevé d'Identité Bancaire (RIB)</h1>
-      <p class="info-line"><strong>Titulaire :</strong> KOUAKOU CHRIS EMMANUEL INDY</p>
-      <p class="info-line"><strong>Banque :</strong> BMCI</p>
-      <p class="info-line"><strong>Numéro de compte :</strong> CI042 01001 075685665301 48</p>
-      <p class="info-line"><strong>Code BIC / SWIFT :</strong> BMCICIAB</p>
+      <p class="info-line"><strong>Titulaire :</strong> Lady White</p>
+      <p class="info-line"><strong>Banque :</strong> BNP Paribas</p>
+      <p class="info-line"><strong>Pays du compte :</strong> France</p>
+      <p class="info-line"><strong>IBAN :</strong> FR76 3000 4008 9000 0123 4567 889</p>
+      <p class="info-line"><strong>BIC / SWIFT :</strong> BNPAFRPP</p>
     </div>
 
     <div id="view-cartes" class="section-view card">
       <h1>Mes Cartes bancaires</h1>
-      <p class="info-line"><strong>Carte Visa Classic :</strong> •••• •••• •••• 4829 — Active</p>
-      <p class="info-line"><strong>Plafond mensuel :</strong> 2 000 000 FCFA</p>
+      <p class="info-line"><strong>Titulaire :</strong> Lady White</p>
+      <p class="info-line"><strong>Carte Visa Premier :</strong> •••• •••• •••• 7391 — Active</p>
+      <p class="info-line"><strong>Plafond mensuel :</strong> 25.000 €</p>
     </div>
 
     <div id="view-historique" class="section-view card">
@@ -365,35 +434,20 @@
             <th>Montant</th>
           </tr>
         </thead>
-        <tbody id="historique-body">
-          <tr>
-            <td>14/12/2026</td>
-            <td>Virement reçu</td>
-            <td>+ 650 000 FCFA</td>
-          </tr>
-          <tr>
-            <td>10/12/2026</td>
-            <td>Retrait agence</td>
-            <td>- 150 000 FCFA</td>
-          </tr>
-          <tr>
-            <td>05/12/2026</td>
-            <td>Paiement carte</td>
-            <td>- 85 000 FCFA</td>
-          </tr>
-        </tbody>
+        <tbody id="historique-body"></tbody>
       </table>
     </div>
 
     <div id="view-virement" class="section-view card">
       <h1>Effectuer un virement</h1>
+      <p class="info-line"><strong>Titulaire :</strong> Lady White</p>
       <label class="info-line">
         <strong>Bénéficiaire</strong>
         <input type="text" id="virement-benef" class="form-input" placeholder="Nom du bénéficiaire">
       </label>
       <label class="info-line">
-        <strong>Montant (FCFA)</strong>
-        <input type="number" id="virement-montant" class="form-input" placeholder="Ex : 25000">
+        <strong>Montant (€)</strong>
+        <input type="number" id="virement-montant" class="form-input" placeholder="Ex : 1500">
       </label>
       <button type="button" class="btn-primary" onclick="simulerVirement()">Valider le virement</button>
       <div id="virement-status" class="status-msg"></div>
@@ -401,10 +455,112 @@
   </main>
 
   <script>
-    var soldeCourant = 4850000;
+    var soldeCourant = 1567872;
+    var anneePassee = new Date().getFullYear() - 1;
+    var horlogeInterval = null;
 
-    function formaterFCFA(montant) {
-      return montant.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+    function formaterEuros(montant) {
+      var arrondi = Math.round(montant);
+      return arrondi.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €";
+    }
+
+    function formaterMillionsEuros(montant) {
+      var millions = (montant / 1000000).toFixed(2).replace(".", ",");
+      return millions + " million" + (Math.abs(montant) >= 2000000 ? "s" : "") + " €";
+    }
+
+    function mettreAJourAffichageSolde() {
+      var elMillions = document.getElementById("solde-millions");
+      var elMontant = document.getElementById("solde-montant");
+      if (elMillions) {
+        elMillions.textContent = formaterMillionsEuros(soldeCourant);
+      }
+      if (elMontant) {
+        elMontant.textContent = formaterEuros(soldeCourant);
+      }
+    }
+
+    function mettreAJourDateHeure() {
+      var el = document.getElementById("date-heure-compte");
+      if (!el) return;
+      var maintenant = new Date();
+      var dateStr = maintenant.toLocaleDateString("fr-FR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+      var heureStr = maintenant.toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      el.textContent = dateStr + " — " + heureStr;
+    }
+
+    function demarrerHorlogeCompte() {
+      mettreAJourDateHeure();
+      if (horlogeInterval) {
+        clearInterval(horlogeInterval);
+      }
+      horlogeInterval = setInterval(mettreAJourDateHeure, 1000);
+    }
+
+    function genererHistoriqueAnneePassee() {
+      var libelles = [
+        { texte: "Virement SEPA reçu", signe: "+" },
+        { texte: "Paiement boutique Paris", signe: "-" },
+        { texte: "Prélèvement assurance habitation", signe: "-" },
+        { texte: "Virement reçu société partenaire", signe: "+" },
+        { texte: "Règlement hôtel & voyage", signe: "-" },
+        { texte: "Remboursement frais bancaires", signe: "+" }
+      ];
+
+      var operations = [];
+      var moisActuel = 12;
+
+      for (var i = 0; i < libelles.length; i++) {
+        if (i === 0) {
+          moisActuel = Math.floor(Math.random() * 4) + 9;
+        } else {
+          var ecartMois = Math.floor(Math.random() * 2) + 1;
+          moisActuel = Math.max(1, moisActuel - ecartMois);
+        }
+
+        var maxJour = new Date(anneePassee, moisActuel, 0).getDate();
+        var jour = Math.floor(Math.random() * maxJour) + 1;
+        var jourStr = jour < 10 ? "0" + jour : "" + jour;
+        var moisStr = moisActuel < 10 ? "0" + moisActuel : "" + moisActuel;
+        var dateTri = anneePassee + "-" + moisStr + "-" + jourStr;
+        var dateAffichage = jourStr + "/" + moisStr + "/" + anneePassee;
+
+        var montant = Math.floor(Math.random() * 42000) + 450;
+        var item = libelles[i];
+
+        operations.push({
+          dateTri: dateTri,
+          dateAffichage: dateAffichage,
+          libelle: item.texte,
+          montantStr: item.signe + " " + formaterEuros(montant)
+        });
+      }
+
+      operations.sort(function(a, b) {
+        return b.dateTri.localeCompare(a.dateTri);
+      });
+
+      var tbody = document.getElementById("historique-body");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      for (var k = 0; k < operations.length; k++) {
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td>" + operations[k].dateAffichage + "</td>" +
+          "<td>" + operations[k].libelle + "</td>" +
+          "<td>" + operations[k].montantStr + "</td>";
+        tbody.appendChild(tr);
+      }
     }
 
     function ajouterChiffre(chiffre) {
@@ -443,6 +599,8 @@
       if (numClient) {
         document.getElementById("client-display").textContent = numClient;
       }
+      mettreAJourAffichageSolde();
+      demarrerHorlogeCompte();
       ouvrirVue("view-solde");
     }
 
@@ -508,25 +666,31 @@
       }
 
       soldeCourant -= montant;
-      document.getElementById("solde-montant").textContent = formaterFCFA(soldeCourant);
+      mettreAJourAffichageSolde();
 
       var tbody = document.getElementById("historique-body");
       var ligne = document.createElement("tr");
-      ligne.innerHTML = "<td>Aujourd'hui</td><td>Virement vers " + benef + "</td><td>- " + formaterFCFA(montant) + "</td>";
+      ligne.innerHTML = "<td>Aujourd'hui</td><td>Virement vers " + benef + "</td><td>- " + formaterEuros(montant) + "</td>";
       tbody.insertBefore(ligne, tbody.firstChild);
 
       statusEl.style.color = "#006847";
-      statusEl.textContent = "Virement de " + formaterFCFA(montant) + " effectué vers " + benef + ".";
+      statusEl.textContent = "Virement de " + formaterEuros(montant) + " effectué vers " + benef + ".";
       document.getElementById("virement-benef").value = "";
       document.getElementById("virement-montant").value = "";
     }
 
     function deconnexion() {
+      if (horlogeInterval) {
+        clearInterval(horlogeInterval);
+        horlogeInterval = null;
+      }
       dlt();
       document.getElementById("account-screen").classList.remove("visible");
       document.getElementById("main-nav").classList.remove("visible");
       document.getElementById("login-screen").style.display = "block";
     }
+
+    genererHistoriqueAnneePassee();
   </script>
 </body>
 </html>
