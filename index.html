@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CONNEXION - BMCI</title>
+  <title>ESPACE CLIENT - BMCI</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,15 +16,21 @@
       color: #222222;
     }
 
-    .navbar {
+    .topbar {
       background-color: #006847;
-      padding: 14px 20px;
       color: #ffffff;
-      font-weight: bold;
-      font-size: 18px;
+      padding: 14px 20px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: bold;
+      font-size: 18px;
+      letter-spacing: 0.5px;
     }
 
     .brand-badge {
@@ -36,6 +42,38 @@
       letter-spacing: 0.5px;
     }
 
+    .nav-menu {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-menu.visible {
+      display: flex;
+    }
+
+    .nav-btn {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background-color: #ffffff;
+      color: #006847;
+    }
+
+    .nav-btn.logout {
+      background-color: #991b1b;
+      color: #ffffff;
+    }
+
     .slog {
       max-width: 440px;
       margin: 28px auto;
@@ -43,6 +81,25 @@
       padding: 24px;
       border-radius: 8px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: none;
+    }
+
+    .container.visible {
+      display: block;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+      margin-bottom: 18px;
     }
 
     h1 {
@@ -68,7 +125,8 @@
       font-size: 14px;
     }
 
-    .log input {
+    .log input,
+    .form-input {
       width: 100%;
       padding: 10px 12px;
       margin-top: 6px;
@@ -116,7 +174,8 @@
       background-color: #dce4ec;
     }
 
-    .b {
+    .b,
+    .btn-primary {
       width: 100%;
       padding: 13px 16px;
       font-size: 16px;
@@ -125,51 +184,105 @@
       border: none;
       border-radius: 5px;
       cursor: pointer;
+      font-weight: bold;
     }
 
-    .b:hover {
+    .b:hover,
+    .btn-primary:hover {
       background-color: #005238;
     }
 
-    .info,
-    .suite {
-      max-width: 440px;
-      margin: 18px auto;
-      background-color: #ffffff;
-      padding: 20px 24px;
-      border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    .solde-box {
+      background-color: #eef7f3;
+      border-left: 5px solid #006847;
+      padding: 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+
+    .solde-montant {
+      font-size: 28px;
+      font-weight: bold;
+      color: #006847;
+      margin-top: 6px;
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-action {
+      padding: 12px;
+      background-color: #006847;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-action:hover {
+      background-color: #004f36;
+    }
+
+    .section-view {
+      display: none;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    .info-line {
+      margin: 8px 0;
       font-size: 14px;
       line-height: 1.5;
     }
 
-    .info a,
-    .suite a {
-      color: #006847;
-      text-decoration: none;
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .data-table th {
+      background-color: #f8fafc;
+    }
+
+    .status-msg {
+      margin-top: 10px;
       font-weight: bold;
-    }
-
-    .info a:hover,
-    .suite a:hover {
-      text-decoration: underline;
-    }
-
-    hr {
-      border: 0;
-      border-top: 1px solid #d0d7de;
-      margin: 16px 0;
+      color: #006847;
     }
   </style>
 </head>
 <body>
-  <div class="navbar">
-    <span>ESPACE CLIENT</span>
-    <span class="brand-badge">BMCI</span>
-  </div>
+  <header class="topbar">
+    <div class="brand">ESPACE CLIENT <span class="brand-badge">BMCI</span></div>
+    <nav class="nav-menu" id="main-nav" aria-label="Menu principal">
+      <button type="button" class="nav-btn active" data-view="view-solde" onclick="ouvrirVue('view-solde', this)">Solde</button>
+      <button type="button" class="nav-btn" data-view="view-rib" onclick="ouvrirVue('view-rib', this)">RIB</button>
+      <button type="button" class="nav-btn" data-view="view-cartes" onclick="ouvrirVue('view-cartes', this)">Cartes</button>
+      <button type="button" class="nav-btn" data-view="view-historique" onclick="ouvrirVue('view-historique', this)">Historique</button>
+      <button type="button" class="nav-btn" data-view="view-virement" onclick="ouvrirVue('view-virement', this)">Virement</button>
+      <button type="button" class="nav-btn logout" onclick="deconnexion()">Déconnexion</button>
+    </nav>
+  </header>
 
-  <form onsubmit="event.preventDefault(); valid();">
-    <div class="slog">
+  <section id="login-screen" class="slog">
+    <form onsubmit="event.preventDefault(); valid();">
       <h1>ACCEDER À MON<br>COMPTE</h1>
       <div id="text"></div>
 
@@ -208,39 +321,92 @@
 
         <button type="button" onclick="valid()" class="b"><strong>Acceder a mes Comptes</strong></button>
       </div>
+    </form>
+  </section>
+
+  <main id="account-screen" class="container">
+    <div id="view-solde" class="section-view active card">
+      <h1>Solde du compte</h1>
+      <p class="info-line"><strong>Numéro client :</strong> <span id="client-display">756856653</span></p>
+      <div class="solde-box">
+        <div>Solde disponible</div>
+        <div class="solde-montant" id="solde-montant">4 850 000 FCFA</div>
+      </div>
+      <div class="actions-grid">
+        <button type="button" class="btn-action" onclick="ouvrirVue('view-solde')">Solde</button>
+        <button type="button" class="btn-action" onclick="ouvrirVue('view-rib')">RIB</button>
+        <button type="button" class="btn-action" onclick="ouvrirVue('view-cartes')">Cartes</button>
+        <button type="button" class="btn-action" onclick="ouvrirVue('view-historique')">Historique</button>
+        <button type="button" class="btn-action" onclick="ouvrirVue('view-virement')">Virement</button>
+      </div>
     </div>
-  </form>
 
-  <div class="info">
-    <p><strong>vos codes d'acces</strong></p>
-    <a href="#codes-acces" onclick="afficherInfo('Demandez vos codes d\'accès auprès de votre agence ou de votre conseiller.'); return false;">obtenir ses code d'acces</a><br>
-    <a href="#code-oublie" onclick="afficherInfo('En cas de code secret oublié, contactez le service client pour réinitialiser l\'accès.'); return false;">code secret oublier</a>
-  </div>
+    <div id="view-rib" class="section-view card">
+      <h1>Relevé d'Identité Bancaire (RIB)</h1>
+      <p class="info-line"><strong>Titulaire :</strong> KOUAKOU CHRIS EMMANUEL INDY</p>
+      <p class="info-line"><strong>Banque :</strong> BMCI</p>
+      <p class="info-line"><strong>Numéro de compte :</strong> CI042 01001 075685665301 48</p>
+      <p class="info-line"><strong>Code BIC / SWIFT :</strong> BMCICIAB</p>
+    </div>
 
-  <div class="suite">
-    <p><strong>conseils de securite</strong></p>
-    <p>Verifier que l'adresse du site commence bien par :</p>
-    <p><strong>https://</strong></p>
-    <p>Preceder par une icone cadenas et contenant <strong>https://</strong> pour garantir une connexion securisee.</p>
-    <a href="#securite" onclick="afficherInfo('Vérifiez toujours l\'URL exacte et la présence du cadenas dans la barre d\'adresse.'); return false;">decouvrez nos conseil securite</a>
-    <p>et les bonnes pratiques pour consulter et identifier les dangers du web.</p>
+    <div id="view-cartes" class="section-view card">
+      <h1>Mes Cartes bancaires</h1>
+      <p class="info-line"><strong>Carte Visa Classic :</strong> •••• •••• •••• 4829 — Active</p>
+      <p class="info-line"><strong>Plafond mensuel :</strong> 2 000 000 FCFA</p>
+    </div>
 
-    <hr>
+    <div id="view-historique" class="section-view card">
+      <h1>Historique des opérations</h1>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Libellé</th>
+            <th>Montant</th>
+          </tr>
+        </thead>
+        <tbody id="historique-body">
+          <tr>
+            <td>14/12/2026</td>
+            <td>Virement reçu</td>
+            <td>+ 650 000 FCFA</td>
+          </tr>
+          <tr>
+            <td>10/12/2026</td>
+            <td>Retrait agence</td>
+            <td>- 150 000 FCFA</td>
+          </tr>
+          <tr>
+            <td>05/12/2026</td>
+            <td>Paiement carte</td>
+            <td>- 85 000 FCFA</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-    <p><strong>pour une meilleure accessibilité</strong></p>
-    <a href="#accessibilite" onclick="afficherInfo('Options d\'affichage et d\'accessibilité disponibles depuis les réglages de votre navigateur.'); return false;">connectez-vous</a>
-    <p>grace a la grille contrastee agrandie et beneficiez d'un accompagnement vocal.</p>
-    <a href="#facil-iti" onclick="afficherInfo('Adaptez la taille du texte et le contraste selon vos besoins.'); return false;">utilisez facil'iti</a>
-    <p>pour personnaliser l'affichage en fonction de votre situation (handicap visuel et cognitif).</p>
-
-    <hr>
-
-    <p><strong>Information client</strong></p>
-    <p>Si vous rencontrez des problèmes techniques lors de votre navigation, nous vous invitons à contacter nos conseillers en ligne ou à nous signaler un problème technique.</p>
-    <p>Vous pouvez également gérer vos comptes depuis votre mobile ou votre tablette via l'application Mes comptes.</p>
-  </div>
+    <div id="view-virement" class="section-view card">
+      <h1>Effectuer un virement</h1>
+      <label class="info-line">
+        <strong>Bénéficiaire</strong>
+        <input type="text" id="virement-benef" class="form-input" placeholder="Nom du bénéficiaire">
+      </label>
+      <label class="info-line">
+        <strong>Montant (FCFA)</strong>
+        <input type="number" id="virement-montant" class="form-input" placeholder="Ex : 25000">
+      </label>
+      <button type="button" class="btn-primary" onclick="simulerVirement()">Valider le virement</button>
+      <div id="virement-status" class="status-msg"></div>
+    </div>
+  </main>
 
   <script>
+    var soldeCourant = 4850000;
+
+    function formaterFCFA(montant) {
+      return montant.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+    }
+
     function ajouterChiffre(chiffre) {
       var champCode = document.getElementById("o");
       var msg = document.getElementById("text");
@@ -270,12 +436,14 @@
     function z() { ajouterChiffre("8"); }
     function j() { ajouterChiffre("9"); }
 
-    function afficherInfo(message) {
-      var msg = document.getElementById("text");
-      if (msg) {
-        msg.style.color = "#006847";
-        msg.innerHTML = message;
+    function afficherEspaceClient(numClient) {
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("account-screen").classList.add("visible");
+      document.getElementById("main-nav").classList.add("visible");
+      if (numClient) {
+        document.getElementById("client-display").textContent = numClient;
       }
+      ouvrirVue("view-solde");
     }
 
     function valid() {
@@ -290,8 +458,7 @@
 
       if (numClient !== "" && codeSecret !== "") {
         if (numClient === "756856653" && codeSecret === "065685") {
-          localStorage.setItem("sessionID", "true");
-          window.location.href = "solde.html";
+          afficherEspaceClient(numClient);
         } else if (msg) {
           msg.style.color = "#e60d0d";
           msg.innerHTML = "Accès incorrect, vérifiez vos accès et réessayez.";
@@ -300,6 +467,65 @@
         msg.style.color = "#e60d0d";
         msg.innerHTML = "Veuillez saisir votre numéro client et votre code secret.";
       }
+    }
+
+    function ouvrirVue(viewId, boutonClique) {
+      var vues = document.querySelectorAll(".section-view");
+      for (var k = 0; k < vues.length; k++) {
+        vues[k].classList.remove("active");
+      }
+      var cible = document.getElementById(viewId);
+      if (cible) {
+        cible.classList.add("active");
+      }
+
+      var boutons = document.querySelectorAll(".nav-btn");
+      for (var m = 0; m < boutons.length; m++) {
+        boutons[m].classList.remove("active");
+        if (boutons[m].getAttribute("data-view") === viewId) {
+          boutons[m].classList.add("active");
+        }
+      }
+      if (boutonClique && boutonClique.classList) {
+        boutonClique.classList.add("active");
+      }
+    }
+
+    function simulerVirement() {
+      var benef = document.getElementById("virement-benef").value.trim();
+      var montant = parseInt(document.getElementById("virement-montant").value, 10);
+      var statusEl = document.getElementById("virement-status");
+
+      if (!benef || isNaN(montant) || montant <= 0) {
+        statusEl.style.color = "#e60d0d";
+        statusEl.textContent = "Indiquez un bénéficiaire et un montant valide.";
+        return;
+      }
+      if (montant > soldeCourant) {
+        statusEl.style.color = "#e60d0d";
+        statusEl.textContent = "Solde insuffisant.";
+        return;
+      }
+
+      soldeCourant -= montant;
+      document.getElementById("solde-montant").textContent = formaterFCFA(soldeCourant);
+
+      var tbody = document.getElementById("historique-body");
+      var ligne = document.createElement("tr");
+      ligne.innerHTML = "<td>Aujourd'hui</td><td>Virement vers " + benef + "</td><td>- " + formaterFCFA(montant) + "</td>";
+      tbody.insertBefore(ligne, tbody.firstChild);
+
+      statusEl.style.color = "#006847";
+      statusEl.textContent = "Virement de " + formaterFCFA(montant) + " effectué vers " + benef + ".";
+      document.getElementById("virement-benef").value = "";
+      document.getElementById("virement-montant").value = "";
+    }
+
+    function deconnexion() {
+      dlt();
+      document.getElementById("account-screen").classList.remove("visible");
+      document.getElementById("main-nav").classList.remove("visible");
+      document.getElementById("login-screen").style.display = "block";
     }
   </script>
 </body>
